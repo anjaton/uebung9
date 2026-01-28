@@ -1,0 +1,14 @@
+1. Erstens umso länger das programm läuft umso größer wird natürlich der
+Abstand. Zweitens bei größeren Zahlen wird bei fast immer seltener das zeit-
+aufwändige realloc() ausgeführt, da die capacity verdoppelt wird.
+
+2. Das Entferen dauert viel länger, kleinere inidzes ausgetauscht werden und
+damit mehr elemente nach rutschen müssen. Das dauert.
+
+3. 
+bei der langsamen implementierung (realloc(list->contents, list->capacity * sizeof(int));)
+list->capacity ist maximal BIG_NUMBER. Ein int benötigt typischer Weise 4 Bytes.
+Also BIG_NUMBER * 4 Bytes. (1 000 000 * 4b =4 000 000b = 4mb)
+
+bei der schnellen verdoppelt sich der Speicherplatz, also 2^x > 4000000.
+2^22 = 4194304. Also 4,19mb.

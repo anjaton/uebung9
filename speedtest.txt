@@ -1,0 +1,11 @@
+basic time:
+Elapsed appending: 0.763484 seconds
+Elapsed removing: 0.476156 seconds
+
+fast time:
+Elapsed appending: 0.403847 seconds
+Elapsed removing: 0.172158 seconds
+
+
+die fast funktionen sind im appending fast doppel so schnell und im removing 
+fast 3 mal so schnell.

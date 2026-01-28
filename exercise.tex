@@ -1,0 +1,193 @@
+\documentclass[a4paper]{article}
+\usepackage[square,sort,comma,numbers]{natbib}
+\usepackage{blindtext} % Package to generate dummy text
+\usepackage{charter} % Use the Charter font
+\usepackage[utf8]{inputenc} % Use UTF-8 encoding
+\usepackage{microtype} % Slightly tweak font spacing for aesthetics
+\usepackage{amsthm, amsmath, amssymb} % Mathematical typesetting
+\usepackage{float} % Improved interface for floating objects
+\usepackage{hyperref} % For hyperlinks in the PDF
+\usepackage{graphicx, multicol} % Enhanced support for graphics
+\usepackage{xcolor} % Driver-independent color extensions
+\usepackage{pseudocode} % Environment for specifying algorithms in a natural way
+\usepackage{datetime} % Uses YEAR-MONTH-DAY format for dates
+\usepackage[ngerman]{babel}
+\usepackage[T1]{fontenc}
+
+\addtolength{\hoffset}{-2.25cm}
+\addtolength{\textwidth}{4.5cm}
+\addtolength{\voffset}{-3.25cm}
+\addtolength{\textheight}{5cm}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0in}
+
+\usepackage{fancyhdr} % Headers and footers
+\pagestyle{fancy} % All pages have headers and footers
+\fancyhead{}\renewcommand{\headrulewidth}{0pt} % Blank out the default header
+\fancyfoot[L]{} % Custom footer text
+\fancyfoot[C]{} % Custom footer text
+\fancyfoot[R]{\thepage} % Custom footer text
+\newcommand{\note}[1]{\marginpar{\scriptsize \textcolor{red}{#1}}} % Enables comments in red on margin
+
+%-------------------------------
+\newcommand{\exCount}{8} % Assignment title
+\newcommand{\deadline}{25.01.2026 23:59:59}
+\newcommand{\moodle}{https://moodle.hpi.de/course/view.php?id=1046}
+
+\begin{document}
+
+%-------------------------------
+% TITLE SECTION (do not modify unless you really need to)
+%-------------------------------
+\fancyhead[C]{}
+\hrule \medskip
+\hfill
+\begin{minipage}{0.49\textwidth}
+    \raggedright
+    \large
+    Übung \exCount{}\\
+    \normalsize
+    Einführung in die Programmiertechnik I\\
+\end{minipage}
+\begin{minipage}{0.49\textwidth}
+    \raggedleft
+    \normalsize
+    \textbf{Deadline}: \deadline{} \hfill\\
+    \footnotesize
+    \url{\moodle}\\
+
+\end{minipage}
+\hfill
+\medskip\hrule
+\bigskip
+
+%-------------------------------
+% ASSIGNMENT CONTENT
+%-------------------------------
+
+\section*{Abgabe}
+Die Übungen werden in GitHub Classroom bearbeitet und via Moodle abgegeben. Insgesamt sind \textbf{maximal 25 Punkte} erreichbar.
+Bei der Abgabe via Moodle ist es wichtig, dass ihr \textbf{den Link zu eurem GitHub Repository} (aus dem URL/Suchfeld) in das Textfeld (Onlinetext) bei der Abgabe kopiert, damit wir eure Abgabe bewerten können.
+Der Link hat folgendes Format:
+\begin{verbatim}
+https://github.com/hpi-aiis-pt1-fall25/<übungsname>-<username>
+\end{verbatim}
+\vspace{2mm}
+
+Wichtig: die Bewertung erfolgt in einem \textit{Testatgespräch}, d.h. ihr müsst eure Lösungen in einem Termin mit einem Tutor oder einer Tutorin besprechen. Auschlaggebend für die Bewertung ist, dass ihr eure Lösungen erklären und Fragen dazu beantworten könnt!
+Wir werden den Stand des letzten Commit bewerten, der vor der jeweiligen Deadline abgegeben wurde.
+
+\vspace{2mm}
+\textbf{ACHTUNG:} Für diese Übung habt ihr bis zum \deadline{} Zeit. Ihr habt für diese Übung also \textbf{eine Woche} Zeit.
+
+\vspace{2mm}
+\textbf{2er-Gruppen:} In dieser Übung könnt ihr in 2er-Gruppen (den Gruppen eurer Testatgespräche) arbeiten. In diesem Fall kann die Abgabe in einem eurer Repositories erfolgen. Wie immer muss jeder von euch in der Lage sein, die Lösung zu erklären und Fragen dazu zu beantworten. 
+
+\vspace{2mm}
+\textbf{ACHTUNG:} Diese Übung ist die letzte verpflichtende Übung. Es wird allerdings noch eine weitere freiwillige Übung geben, die euch bei der Klausurvorbereitung helfen soll. Die Bearbeitung der freiwilligen Übung ist nicht verpflichtend, aber sehr empfohlen. 
+
+
+\vspace{2mm}
+\textbf{ACHTUNG:} Am 04.02.2026 findet um 13:30 in HS1 statt des ``zentralen Hilfeslots'' ein \textit{Workshop zur Klausurvorbereitung} statt. Dort werden wir die wichtigsten Themen der Vorlesung und Übungen wiederholen und auf die Klausur vorbereiten. Die Teilnahme ist freiwillig, aber sehr empfohlen!
+
+
+\section*{Is that a unicorn?!}
+Kunibert ist der Meinung, dass seine Geschäftsidee aus der letzten Übung auch ein Startup sein könnte und einen Namen hat er auch schon: \texttt{arraylist.io}.
+Natürlich sieht Kunibert sich selbst als CEO an, aber ihr wurdet zum CCO (Chief C Officer) ernannt.
+In dieser Übung werden wir den Code aus der letzten Übung weiterentwickeln, effizienter machen und einige gute Softwareentwicklungspraktiken implementieren.
+
+\section*{Aufgabe 1: MVP - 6 Punkte}
+In \texttt{previous\_code.c} findet ihr eine potentielle Lösung für die Letzte Übung.
+Da wir in dieser Übung aber einige Erweiterungen hinzufügen werden, wollt ihr zuerst einige gute Softwareentwicklungspraktiken implementieren.
+
+In \texttt{mvp.c} soll nur die \texttt{main} Funktion implementiert sein, alle anderen Funktionen sollen \textit{inkludiert} werden. 
+Hier kann der Foliensatz \textit{Softwareentwicklung 2} hilfreich sein. 
+Konkret sollen:
+\begin{enumerate}
+    \item Die Funktionen \texttt{make\_list} und \texttt{list\_get} in die \texttt{arraylistio\_core.c} Datei ausgelagert werden.
+    In der zugehörigen \texttt{arraylistio\_core.h} soll außerdem das \texttt{struct list\_t} ausgelagert sein.
+    \textbf{Dieser Punkt ist beispielhaft bereits implementiert!} Ihr müsst den Code der beiden Dateien nicht ändern.
+    \item Die Funktionen \texttt{list\_resize}, \texttt{list\_append}, \texttt{list\_remove} und \texttt{list\_free} sollen nach \texttt{arraylistio\_basic.c} ausgelagert werden.
+    Die zugehörige \texttt{arraylistio\_basic.h} müsst ihr ebenfalls implementieren. Achtet hier darauf auch einen sogenannten \textit{Header-Guard} zu implementieren (wie im Beispiel in \texttt{arraylistio\_core.h}).
+    \item Inkludiert \texttt{arraylistio\_core.h} und \texttt{arraylistio\_basic.h} korrekt in der \texttt{mvp.c}.
+\end{enumerate}
+
+Zum Kompilieren müsst ihr nun alle genutzten \texttt{.c} Dateien auflisten. Als Beispiel:
+\begin{verbatim}
+    clang -o mvp.out mvp.c arraylistio_core.c arraylistio_basic.c
+\end{verbatim}
+Stattdessen verwendet man in der Regel eine \textit{Makefile}. Im Template ist bereits eine Makefile mit dem Befehl \texttt{make mvp} verwendbar (für \texttt{gcc}-User: \texttt{make CC=gcc mvp}).
+
+
+\vspace{2mm}
+\textbf{Abgabe:} \texttt{arraylistio\_basic.c}, \texttt{arraylistio\_basic.h}, \texttt{mvp.c}
+
+
+
+\section*{Aufgabe 2: Release - 14 Punkte}
+Euer Startup \texttt{arraylist.io} skaliert und der Release rückt näher! Die Download-Zahlen steigen und die bisherige Implementierung der ArrayList ist zu langsam.
+Kunibert kommt in blauer Jeanshose und einem schwarzen Rollkragenpullover in euer Büro gestürmt und verlangt eine effizientere Implementierung.
+Nachdem ihr einige Stunden in eurem CCO-Büro im 16. Stock gegrübelt habt, kommt ihr auf eine Idee.
+Bisher wird der zugrunde liegende Speicher der ArrayList bei jeder Operation (append / remove) angepasst.
+Diese \texttt{realloc}-Operation könnte viel Zeit kosten.
+
+\vspace{2mm}
+Stattdessen soll nun folgende Strategie implementiert werden: jedes Mal wenn die Kapazität erreicht wird, wird die Kapazität verdoppelt.
+Beim Entfernen von Elementen soll auch nur der Speicher mit \texttt{realloc} verändert werden, falls nur noch die Hälfte der Kapazität mit Elementen gefüllt ist.
+Somit wird die Anzahl der \texttt{realloc}-Operationen deutlich reduziert. Allerdings wird auch mehr Speicher reserviert als nötig. Ob sich dieser Tradeoff lohnt, sollt ihr nun testen.
+
+\vspace{2mm}
+Implementiert diese Strategie in \texttt{arraylistio\_fast.c} und erstellt auch eine Header-Datei. Dabei sollt ihr die notwendigen Funktionen aus \texttt{arraylistio\_basic.c} durch die neue Variante ersetzen.
+Die neuen Funktionsnamen sollen durch das Prefix \texttt{fast\_...} ergänzt werden (also z.B. \texttt{fast\_list\_append}).
+
+\vspace{2mm}
+Ihr wollt nun testen, ob eure neue Implementierung auch wirklich schneller ist.
+Dafür ist die \texttt{release.c} Datei vorgesehen, die schon vorbereiteten Code zum Messen der Ausführungsgeschwindigkeit beider Varianten enthält.
+Fügt die notwendigen \texttt{include}-Statements hinzu.
+Außerdem soll in der \texttt{Makefile} der Befehl \texttt{make release} analog zu \texttt{make mvp} hinzugefügt werden. 
+Zusätzlich liegt eine \texttt{Makefile.advanced} bei, die ein etwas komplexeres, aber in der Praxis übliches Setup mit Objekt-Dateien, optionalen Compiler-Flags und Run-Targets zeigt. Diese Datei müsst ihr nicht verwenden, könnt es aber gerne tun, wenn ihr möchtet. Ihr könnt sie mit \texttt{make -f Makefile.advanced} verwenden (z.B. \texttt{make -f Makefile.advanced mvp}).
+
+\vspace{2mm}
+Testet nun die beiden Implementierungen mit dem Code in \texttt{release.c} und beschreibt eure Ergebnisse (inklusive der Messergebnisse) kurz in \texttt{speedtest.txt}.
+
+\vspace{2mm}
+\textbf{Abgabe:} \texttt{arraylistio\_fast.c}, \texttt{arraylistio\_fast.h}, \texttt{speedtest.txt}, \texttt{release.c} (modifizieren), \texttt{Makefile} (modifizieren)
+
+
+
+\section*{Aufgabe 3: Due Diligence - 5 Punkte}
+Kunibert ist begeistert von eurer neuen Implementierung und möchte sie direkt in die Produktion übernehmen. Bevor ihr das tut, wollt ihr aber einige offene Fragen klären.
+\begin{enumerate}
+    \item Wenn wir in \texttt{release.c} die \texttt{BIGNUMBER} deutlich verringern, z.B. auf 1000, ist der Unterschied zwischen den beiden Implementationen deutlich kleiner. Wieso?
+    \item Wenn wir in \texttt{release.c} in der Schleife zum Entfernen der Elemente
+    \begin{verbatim}
+        for (int i = BIG_NUMBER - 1; i >= BIG_NUMBER / 2; i--)
+        ...
+    \end{verbatim}
+    \vspace{-4mm}
+    mit 
+    \begin{verbatim}
+        for (int i = BIG_NUMBER / 2; i >= 0; i--)
+        ...
+    \end{verbatim}
+    \vspace{-4mm}
+    ersetzen, dauert das Entfernen viel länger. Wieso?
+    \item Wie viele Megabyte werden in \texttt{release.c} maximal reserviert, wenn wir die schnelle Implementierung wählen und wie viele Megabyte, wenn wir die langsame wählen? Es geht nur um den Inhalt der ArrayList in \texttt{int *contents}, anders allozierter Speicher kann vernachlässigt werden. Die Lösung soll berechnet werden und der Rechenweg kurz beschrieben werden.
+\end{enumerate}
+
+Beantwortet die Fragen in einem Textdokument \texttt{due\_diligence.txt}.
+
+\vspace{2mm}
+\textbf{Abgabe:} \texttt{due\_diligence.txt}
+
+\section*{BONUS: Kollision mit der Realität - 2 Punkte}
+Recherchiert, ob in der Praxis ein dynamisches Array (z.B. in C++) mit eurer schnellen Strategie aus Aufgabe 2 implementiert wird, oder auf eine andere Art und Weise.
+Beantwortet dies kurz in einer \texttt{bonus.txt}. Fügt mindestens einen Link zu einer Quelle, auf die ihr eure Antwort stützt, hinzu.
+
+\vspace{0.8cm}
+\textbf{Deadline}: \deadline{}, \textbf{Bearbeitung} in GitHub, \textbf{Abgabe} \href{\moodle}{via Moodle}.
+
+% \bibliographystyle{acm}
+% \bibliography{references} % citation records are in the references.bib document
+
+\end{document}

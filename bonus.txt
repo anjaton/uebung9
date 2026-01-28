@@ -1,0 +1,5 @@
+in der realitat wird das mit dem verdopplen beim append genau so gemacht,
+beim removing wartet man meist bis ein viertel des Speicherplatz belegt sind,
+bevor man den array halbiert. so springt man nicht so haufig.
+
+quelle:https://programmingwiki.de/AuK/Konkrete_Datenstrukturen/Dynamisches_Array
